@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025 Icinga GmbH <https://icinga.com>
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-FROM debian:trixie-slim AS build-base
+FROM debian:experimental AS build-base
 
 # Install all the necessary build dependencies for building Icinga 2 and the plugins.
 #
@@ -171,7 +171,7 @@ RUN apt-get update && \
         libmoosex-role-timer-perl \
         libpq5 \
         libprotobuf-lite32t64 \
-        libssl3 \
+        libssl3t64 \
         libsystemd0 \
         mailutils \
         monitoring-plugins \
