@@ -76,14 +76,11 @@ void PerfdataWriterConnection::Disconnect()
 			 * completion.
 			 */
 			std::visit(
-				[this](const auto& stream) {
+				[&](const auto& stream) {
 					if (stream->lowest_layer().is_open()) {
-						if (m_Connected) {
-							stream->lowest_layer().cancel();
-						} else {
-							boost::system::error_code ec;
-							stream->lowest_layer().close(ec);
-						}
+						stream->lowest_layer().cancel();
+						boost::asio::post(m_Strand, yc);
+						stream->lowest_layer().cancel();
 					}
 				},
 				m_Stream
